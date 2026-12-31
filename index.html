@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#10131c">
+	<meta name="description" content="A friendly math helper for arithmetic and linear or quadratic equations.">
+	<title>Mathmate — Math, made clear</title>
+	<style>
+		:root{color-scheme:dark;--bg:#10131c;--panel:#171b27;--panel-light:#1d2331;--text:#f5f6fb;--muted:#a7adbd;--accent:#b7f36b;--line:rgba(255,255,255,.12);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+		*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,rgba(183,243,107,.1),transparent 48%),var(--bg);color:var(--text)}button,input{font:inherit}.wrap{width:min(900px,calc(100% - 36px));margin:0 auto}
+		header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center}.nav{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:-.4px}.mark{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:#141a10;font-weight:900}.offline{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px rgba(183,243,107,.6)}
+		main{padding:52px 0 42px}.intro{text-align:center;margin:0 auto 28px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.intro h1{margin:13px 0 9px;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-2.8px}.intro p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+		.chat{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:rgba(23,27,39,.88);box-shadow:0 24px 80px rgba(0,0,0,.24)}.chat-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--line)}.helper{display:flex;align-items:center;gap:11px}.helper-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(183,243,107,.22);border-radius:12px;background:rgba(183,243,107,.1);color:var(--accent);font-size:18px}.helper strong{display:block;font-size:14px}.helper small{color:var(--muted);font-size:12px}.local-label{color:var(--muted);font-size:12px}.messages{height:min(430px,55vh);min-height:300px;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:17px;scroll-behavior:smooth}.message{max-width:min(82%,650px);padding:13px 16px;border:1px solid var(--line);border-radius:15px;background:var(--panel-light);line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{align-self:flex-end;background:rgba(183,243,107,.12);border-color:rgba(183,243,107,.22)}.message.assistant{align-self:flex-start}.message-label{display:block;margin-bottom:5px;color:var(--accent);font-size:11px;font-weight:750;letter-spacing:.3px}.steps{margin:11px 0 0;padding:10px 0 0 19px;border-top:1px solid var(--line);color:#d8dce7;font-size:13px}.steps li{padding:3px 0}.composer{padding:15px 18px 17px;border-top:1px solid var(--line)}.input-row{display:flex;gap:10px}.input-row input{min-width:0;flex:1;height:48px;padding:0 15px;border:1px solid var(--line);border-radius:11px;outline:none;background:#111520;color:var(--text);font-size:14px}.input-row input:focus{border-color:rgba(183,243,107,.65);box-shadow:0 0 0 3px rgba(183,243,107,.09)}.input-row input::placeholder{color:#777f91}.send{min-width:92px;border:0;border-radius:11px;background:var(--accent);color:#141a10;font-weight:800;cursor:pointer;transition:filter .15s,transform .15s}.send:hover{filter:brightness(1.06);transform:translateY(-1px)}.send:disabled{opacity:.55;cursor:wait;transform:none}.hint{margin:9px 2px 0;color:var(--muted);font-size:11px}.examples{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:17px 0 0}.examples button{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:#d9dce6;font-size:12px;cursor:pointer;transition:border-color .15s,color .15s}.examples button:hover{border-color:rgba(183,243,107,.55);color:var(--accent)}.footnote{margin:22px auto 0;max-width:680px;text-align:center;color:#8e95a6;font-size:12px;line-height:1.6}
+		@media(max-width:600px){.wrap{width:calc(100% - 24px)}header{height:66px}main{padding:37px 0 28px}.intro{margin-bottom:22px}.intro p{font-size:14px}.chat{border-radius:14px}.messages{height:52vh;min-height:290px;padding:16px}.message{max-width:92%}.chat-head{padding:13px 15px}.composer{padding:12px}.input-row{gap:7px}.send{min-width:72px}.local-label{font-size:11px}.examples{gap:7px}.examples button{padding:8px 10px}}
+		@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+	</style>
+</head>
+<body>
+	<header><div class="wrap nav"><a class="brand" href="#" aria-label="Mathmate home"><span class="mark">∑</span> mathmate</a><span class="offline"><span class="dot" aria-hidden="true"></span>Works offline</span></div></header>
+	<main class="wrap">
+		<section class="intro" aria-labelledby="page-title"><div class="eyebrow">Your friendly math helper</div><h1 id="page-title">Math, made clear.</h1><p>Type a calculation or an equation and get a step-by-step answer.</p></section>
+		<section class="chat" aria-label="Math assistant">
+			<div class="chat-head"><div class="helper"><span class="helper-icon" aria-hidden="true">✳</span><div><strong>Mathmate</strong><small>Here to help you work it out</small></div></div><span class="local-label">No sign-in needed</span></div>
+			<div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions">
+				<div class="message assistant"><span class="message-label">MATHMATE</span>Hi! Enter an arithmetic expression or solve an equation using <strong>x</strong>. I can help with linear and quadratic equations, and I’ll show the working.</div>
+			</div>
+			<form class="composer" id="math-form">
+				<div class="input-row"><input id="question" type="text" autocomplete="off" aria-label="Enter a math problem" placeholder="Try: 2x + 5 = 17" required><button class="send" id="send" type="submit">Solve&nbsp; →</button></div>
+				<p class="hint">Use ^ for powers, like x^2. You can also use ×, ÷, and parentheses.</p>
+			</form>
+		</section>
+		<div class="examples" aria-label="Example problems">
+			<button type="button" data-problem="2x + 5 = 17">2x + 5 = 17</button>
+			<button type="button" data-problem="x^2 - 5x + 6 = 0">x² − 5x + 6 = 0</button>
+			<button type="button" data-problem="(12 + 8) / 4">(12 + 8) ÷ 4</button>
+		</div>
+		<p class="footnote">This browser-based helper solves arithmetic and polynomial equations up to degree 2. It isn’t a general-purpose AI, so it will tell you when a problem is outside what it can solve.</p>
+	</main>
+	<script>
+		const form = document.getElementById("math-form");
+		const input = document.getElementById("question");
+		const messages = document.getElementById("messages");
+		const send = document.getElementById("send");
+
+		function tokenize(source) {
+			const tokens = [];
+			let index = 0;
+			while (index < source.length) {
+				const rest = source.slice(index);
+				if (/^\s/.test(rest)) { index++; continue; }
+				const number = rest.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+				if (number) { tokens.push({ type: "number", value: Number(number[0]) }); index += number[0].length; continue; }
+				const character = source[index].toLowerCase();
+				if (character === "x") tokens.push({ type: "x", value: "x" });
+				else if ("+-*/^()".includes(character)) tokens.push({ type: character, value: character });
+				else throw new Error("I couldn’t read that character. Use numbers, x, +, −, *, /, ^, and parentheses.");
+				index++;
+			}
+			const expanded = [];
+			for (const token of tokens) {
+				const previous = expanded[expanded.length - 1];
+				const endsValue = previous && (previous.type === "number" || previous.type === "x" || previous.type === ")");
+				const startsValue = token.type === "number" || token.type === "x" || token.type === "(";
+				if (endsValue && startsValue) expanded.push({ type: "*", value: "*" });
+				expanded.push(token);
+			}
+			return expanded;
+		}
+
+		function parse(source) {
+			const tokens = tokenize(source);
+			let position = 0;
+			function take(type) {
+				if (tokens[position] && tokens[position].type === type) { position++; return true; }
+				return false;
+			}
+			function primary() {
+				const token = tokens[position];
+				if (!token) throw new Error("The problem looks incomplete. Add a number or use parentheses.");
+				if (take("number")) return { type: "number", value: token.value };
+				if (take("x")) return { type: "x" };
+				if (take("(")) {
+					const node = expression();
+					if (!take(")")) throw new Error("There’s a missing closing parenthesis.");
+					return node;
+				}
+				throw new Error("I expected a number, x, or an opening parenthesis.");
+			}
+			function power() {
+				let node = primary();
+				if (take("^")) node = { type: "^", left: node, right: unary() };
+				return node;
+			}
+			function unary() {
+				if (take("+")) return { type: "u+", left: unary() };
+				if (take("-")) return { type: "u-", left: unary() };
+				return power();
+			}
+			function term() {
+				let node = unary();
+				while (tokens[position] && (tokens[position].type === "*" || tokens[position].type === "/")) {
+					const operator = tokens[position++].type;
+					node = { type: operator, left: node, right: unary() };
+				}
+				return node;
+			}
+			function expression() {
+				let node = term();
+				while (tokens[position] && (tokens[position].type === "+" || tokens[position].type === "-")) {
+					const operator = tokens[position++].type;
+					node = { type: operator, left: node, right: term() };
+				}
+				return node;
+			}
+			if (!tokens.length) throw new Error("Enter a math problem first.");
+			const tree = expression();
+			if (position !== tokens.length) throw new Error("I couldn’t parse the whole problem. Check the operators and parentheses.");
+			return tree;
+		}
+
+		function numeric(node) {
+			if (node.type === "number") return node.value;
+			if (node.type === "x") throw new Error("For an equation, include an equals sign, like 2x + 5 = 17.");
+			if (node.type === "u+") return numeric(node.left);
+			if (node.type === "u-") return -numeric(node.left);
+			const left = numeric(node.left);
+			const right = numeric(node.right);
+			if (node.type === "+") return left + right;
+			if (node.type === "-") return left - right;
+			if (node.type === "*") return left * right;
+			if (node.type === "/") {
+				if (right === 0) throw new Error("Division by zero is undefined.");
+				return left / right;
+			}
+			if (node.type === "^") return Math.pow(left, right);
+			throw new Error("I can’t evaluate that operation.");
+		}
+
+		function polynomial(node) {
+			if (node.type === "number") return [node.value];
+			if (node.type === "x") return [0, 1];
+			if (node.type === "u+") return polynomial(node.left);
+			if (node.type === "u-") return polynomial(node.left).map(value => -value);
+			const left = polynomial(node.left);
+			const right = polynomial(node.right);
+			if (node.type === "+" || node.type === "-") {
+				const result = Array(Math.max(left.length, right.length)).fill(0);
+				for (let i = 0; i < result.length; i++) result[i] = (left[i] || 0) + (node.type === "+" ? 1 : -1) * (right[i] || 0);
+				return trim(result);
+			}
+			if (node.type === "*") {
+				const result = Array(left.length + right.length - 1).fill(0);
+				for (let i = 0; i < left.length; i++) for (let j = 0; j < right.length; j++) result[i + j] += left[i] * right[j];
+				return checked(result);
+			}
+			if (node.type === "/") {
+				if (right.length !== 1) throw new Error("I can only divide an equation by a constant.");
+				if (right[0] === 0) throw new Error("Division by zero is undefined.");
+				return left.map(value => value / right[0]);
+			}
+			if (node.type === "^") {
+				if (right.length !== 1 || !Number.isInteger(right[0]) || right[0] < 0) throw new Error("For equations, use a whole-number exponent of 0 or greater.");
+				if (right[0] > 2 && left.length > 1) throw new Error("I can solve equations up to degree 2. This one has a higher power.");
+				let result = [1];
+				for (let i = 0; i < right[0]; i++) result = multiply(result, left);
+				return checked(result);
+			}
+			throw new Error("I can’t use that operation in an equation.");
+		}
+
+		function trim(values) {
+			while (values.length > 1 && Math.abs(values[values.length - 1]) < 1e-12) values.pop();
+			return values;
+		}
+		function checked(values) {
+			const result = trim(values);
+			if (result.length > 3) throw new Error("I can solve equations up to degree 2. This one has a higher power.");
+			return result;
+		}
+		function multiply(left, right) {
+			const result = Array(left.length + right.length - 1).fill(0);
+			for (let i = 0; i < left.length; i++) for (let j = 0; j < right.length; j++) result[i + j] += left[i] * right[j];
+			return result;
+		}
+		function nice(value) {
+			if (Math.abs(value) < 1e-10) value = 0;
+			return Number(value.toPrecision(10)).toString();
+		}
+		function polynomialText(poly) {
+			const terms = [];
+			for (let power = poly.length - 1; power >= 0; power--) {
+				const coefficient = poly[power];
+				if (Math.abs(coefficient) < 1e-12) continue;
+				const magnitude = Math.abs(coefficient);
+				const body = power === 0 ? nice(magnitude) : (magnitude === 1 ? "" : nice(magnitude) + " ") + "x" + (power === 1 ? "" : "^" + power);
+				terms.push({ negative: coefficient < 0, body });
+			}
+			if (!terms.length) return "0";
+			return terms.map((term, index) => (index === 0 ? (term.negative ? "−" : "") : (term.negative ? " − " : " + ")) + term.body).join("");
+		}
+		function solve(problem) {
+			const source = problem.replace(/[×]/g, "*").replace(/[÷]/g, "/").replace(/[−–]/g, "-").replace(/[²]/g, "^2").replace(/[³]/g, "^3").trim();
+			const equals = [...source].filter(character => character === "=").length;
+			if (equals > 1) throw new Error("Use just one equals sign in an equation.");
+			if (equals === 0) {
+				const value = numeric(parse(source));
+				if (!Number.isFinite(value)) throw new Error("That calculation doesn’t have a finite real answer.");
+				return { answer: nice(value), steps: ["Evaluate using the usual order of operations.", "Result: " + nice(value)] };
+			}
+			const sides = source.split("=");
+			if (!sides[0].trim() || !sides[1].trim()) throw new Error("Add an expression on both sides of the equals sign.");
+			const left = polynomial(parse(sides[0]));
+			const right = polynomial(parse(sides[1]));
+			const difference = trim(Array.from({ length: Math.max(left.length, right.length) }, (_, i) => (left[i] || 0) - (right[i] || 0)));
+			const steps = ["Move everything to the left: " + polynomialText(difference) + " = 0."];
+			if (difference.length === 1) {
+				if (Math.abs(difference[0]) < 1e-10) return { answer: "Every real number is a solution.", steps: [...steps, "Both sides are equal for every value of x."] };
+				return { answer: "There is no solution.", steps: [...steps, "The equation reduces to " + nice(difference[0]) + " = 0, which is never true."] };
+			}
+			const b = difference[1] || 0;
+			const c = difference[2] || 0;
+			if (difference.length === 2) {
+				const root = -difference[0] / b;
+				return { answer: "x = " + nice(root), steps: [...steps, "Isolate x: x = −(" + nice(difference[0]) + ") / " + nice(b) + ".", "So x = " + nice(root) + "."] };
+			}
+			const a = c;
+			const constant = difference[0];
+			const discriminant = b * b - 4 * a * constant;
+			steps.push("Use the quadratic formula: x = (−b ± √(b² − 4ac)) / 2a.");
+			steps.push("Here a = " + nice(a) + ", b = " + nice(b) + ", c = " + nice(constant) + "; the discriminant is " + nice(discriminant) + ".");
+			if (discriminant < -1e-10) {
+				const real = -b / (2 * a);
+				const imaginary = Math.sqrt(-discriminant) / Math.abs(2 * a);
+				return { answer: "No real solutions. Complex roots: x = " + nice(real) + " ± " + nice(imaginary) + "i.", steps };
+			}
+			const root = Math.sqrt(Math.max(0, discriminant));
+			const first = (-b + root) / (2 * a);
+			const second = (-b - root) / (2 * a);
+			const answer = Math.abs(first - second) < 1e-10 ? "x = " + nice(first) : "x = " + nice(first) + " or x = " + nice(second);
+			return { answer, steps: [...steps, "Therefore, " + answer + "."] };
+		}
+
+		function addMessage(role, text, steps) {
+			const message = document.createElement("div");
+			message.className = "message " + role;
+			const label = document.createElement("span");
+			label.className = "message-label";
+			label.textContent = role === "user" ? "YOU" : "MATHMATE";
+			message.append(label, document.createTextNode(text));
+			if (steps && steps.length) {
+				const list = document.createElement("ol");
+				list.className = "steps";
+				for (const step of steps) {
+					const item = document.createElement("li");
+					item.textContent = step;
+					list.append(item);
+				}
+				message.append(list);
+			}
+			messages.append(message);
+			messages.scrollTop = messages.scrollHeight;
+		}
+
+		function ask(problem) {
+			const text = problem.trim();
+			if (!text) return;
+			addMessage("user", text);
+			input.value = "";
+			send.disabled = true;
+			try {
+				const result = solve(text);
+				addMessage("assistant", result.answer, result.steps);
+			} catch (error) {
+				addMessage("assistant", error instanceof Error ? error.message : "Something went wrong while solving that. Please try again.");
+			} finally {
+				send.disabled = false;
+				input.focus();
+			}
+		}
+
+		form.addEventListener("submit", event => {
+			event.preventDefault();
+			ask(input.value);
+		});
+		document.querySelectorAll("[data-problem]").forEach(button => button.addEventListener("click", () => ask(button.dataset.problem)));
+	</script>
+</body>
+</html>
